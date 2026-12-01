@@ -31,7 +31,7 @@ products.forEach(p=>{
  let n=Number(p.stock||0),bag=bagPrice(p),yes=orderable(p),w=Number(p.bag_weight_kg||0);
  h+='<article class="card"><h3>'+esc(p.name)+'</h3><div class="muted">'+esc(p.unit||'Bag / pack')+'</div>'+
  '<div class="price">'+(p.rate==null?'Rate unavailable':money(p.rate)+' / kg')+'</div>'+
- (w>0?'<div class="muted">'+w+' kg per bag · '+money(bag)+' / bag</div>':'<div class="muted">Bag weight unavailable</div>')+
+ (w>0?'<div class="muted">'+money(bag)+' per bag/pack</div>':'<div class="muted">Package price unavailable</div>')+
  '<div class="row between"><span class="tag '+(yes?'in':'out')+'">'+(yes?'In stock · '+n+' bags/packs':'Out of stock')+'</span></div>'+
  '<div class="row"><input class="qty" type="number" min="1" max="'+n+'" step="1" value="'+(cart[p.id]||1)+'" data-qty="'+p.id+'" '+(!yes?'disabled':'')+'><button class="btn primary" data-add="'+p.id+'" '+(!yes?'disabled':'')+'>Add bags</button></div></article>';
 });
